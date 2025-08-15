@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>book your slot</title>
+  <style>
+    body { font-family: Arial; background: #f7f7f7; padding: 20px; }
+    h1 { text-align: center; color: #333; }
+    form { background: #fff; padding: 20px; max-width: 400px; margin: auto; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    label { display: block; font-weight: bold; margin-top: 10px; }
+    input, textarea, button { width: 100%; padding: 8px; margin-top: 5px; border-radius: 4px; border: 1px solid #ccc; font-size: 14px; }
+    button { background: #28a745; color: white; border: none; cursor: pointer; font-size: 16px; margin-top: 15px; }
+    button:hover { background: #218838; }
+  </style>
+</head>
+<body>
+
+<h1>book your slot</h1>
+
+<form id="contactForm" onsubmit="return validateAndSend(event)">
+  <label>name</label>
+  <input type="text" id="name" name="name" placeholder="enter your name">
+
+  <label>email</label>
+  <input type="email" id="email" name="email" placeholder="enter your email">
+
+  <label>phone</label>
+  <input type="tel" id="phone" name="phone" placeholder="enter your phone number">
+
+  <label>destination</label>
+  <input type="text" id="destination" name="destination" placeholder="enter your destination">
+
+  <label>message</label>
+  <textarea id="message" name="message" placeholder="enter your message"></textarea>
+
+  <button type="submit">book now</button>
+</form>
+
+<script>
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyqHpLvY5JE8c8XyYgB7F8i8wOXYW3jBoeufLj2fFHiWm8D2AU1gyQOunlnC4ZN01pN/exec"; // paste your Apps Script web app url
+
+function validateAndSend(event) {
+  event.preventDefault();
+
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const destination = document.getElementById('destination').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  if (!name || !email || !phone || !destination || !message) {
+    alert('you need to fill all the details');
+    return false;
+  }
+
+  alert('your slot has been booked');
+
+  // send as form data for apps script
+  const formData = new FormData();
+  formData.append('name', name);
+  formData.append('email', email);
+  formData.append('phone', phone);
+  formData.append('destination', destination);
+  formData.append('message', message);
+
+  fetch("https://script.google.com/macros/s/AKfycbyqHpLvY5JE8c8XyYgB7F8i8wOXYW3jBoeufLj2fFHiWm8D2AU1gyQOunlnC4ZN01pN/exec", { method: 'POST', body: formData });
+
+  document.getElementById('contactForm').reset();
+  return true;
+}
+</script>
+
+</body>
+</html>
